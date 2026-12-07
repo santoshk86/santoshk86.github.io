@@ -157,3 +157,5 @@ A2A makes agent communication interoperable across service and technology bounda
 ------------------------------------------------------------------------
 
 **Series Complete:** These ten articles extend the production-ready .NET roadmap from controlled AI access through data, contracts, evaluation, durable execution, interoperability, observability, and safe release.
+
+**Next Article:** Containerizing .NET 10 Services: SDK Container Publish, Chiseled Images, and Supply-Chain Hardening
