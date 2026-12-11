@@ -1,23 +1,23 @@
-# Ignore the contents of the _site directory and other cache directories
-_site/
-.sass-cache/
+# build output
+dist/
 
-# Ignore the directory for local files during development
-local/
+# generated types
+.astro/
 
-# Ignore the Gemfile that is generated
-Gemfile.lock
+# dependencies
+node_modules/
 
-# Ignore files created by npm
-node_modules
-package-lock.json
+# logs
+npm-debug.log*
 
-# Ignore the vendor file at root level and bundle for alternative installation
-/vendor/
-.bundle/
+# environment variables
+.env
+.env.production
 
-# Ignore folders related to IDEs
+# OS and editor files
+.DS_Store
+.idea/
 .vscode/
 
-# Ignore files created by MacOS
-.DS_Store
+# pagefind index copied into public/ by the build
+public/pagefind

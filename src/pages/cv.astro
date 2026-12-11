@@ -1,0 +1,46 @@
+---
+import { getEntry, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import { getAssetPath } from "@/utils/withBase";
+import config from "@/config";
+
+const cv = await getEntry("pages", "cv");
+
+if (!cv) {
+  throw new Error("Missing content entry: `cv.md` in `src/content/pages/`");
+}
+
+const { Content } = await render(cv);
+
+// Keep in sync with the file in public/files/ when the resume is updated.
+const resumePdf = getAssetPath("files/Santosh_Singh_Resume.pdf");
+---
+
+<Layout
+  title={`${cv.data.title} | ${config.site.title}`}
+  description={cv.data.description}
+  ogImage={cv.data.ogImage}
+  canonicalURL={cv.data.canonicalURL}
+>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={cv.data.title} class="app-prose">
+    <a
+      href={resumePdf}
+      class="btn btn-primary not-prose"
+      download
+      type="application/pdf"
+    >
+      Download resume (PDF)
+    </a>
+    <Content />
+  </Main>
+
+  <Footer />
+</Layout>

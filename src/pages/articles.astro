@@ -1,0 +1,43 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import { ARTICLES } from "@/data/articles";
+import config from "@/config";
+---
+
+<Layout
+  title={`Reading list | ${config.site.title}`}
+  description="External articles on AI and technology that I found worth reading."
+>
+  <Header />
+  <Breadcrumb />
+  <Main
+    pageTitle="Reading list"
+    pageDesc="External articles on AI and technology that I found worth reading."
+  >
+    <ul class="grid gap-4">
+      {
+        ARTICLES.map(article => (
+          <li class="card-surface p-5">
+            <h2 class="text-lg font-semibold">{article.title}</h2>
+            <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
+              {article.description}
+            </p>
+            <a
+              href={article.link}
+              class="text-accent mt-3 inline-block text-sm font-medium hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Read article &rarr;
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Main>
+  <Footer />
+</Layout>

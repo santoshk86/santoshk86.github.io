@@ -1,0 +1,14 @@
+---
+// Rendered on each post page, after the share links and before the
+// previous/next links. Shows navigation within the post's series.
+import type { CollectionEntry } from "astro:content";
+import SeriesNav from "@/components/SeriesNav.astro";
+
+type Props = {
+  post: CollectionEntry<"posts">;
+};
+
+const { post } = Astro.props;
+---
+
+<SeriesNav {post} variant="panel" />

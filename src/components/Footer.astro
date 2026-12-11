@@ -1,0 +1,42 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Socials from "./Socials.astro";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+type Props = {
+  noMarginTop?: boolean;
+} & HTMLAttributes<"footer">;
+
+const { noMarginTop = false, class: className, ...attrs } = Astro.props;
+
+const t = useTranslations(Astro.currentLocale);
+const currentYear = new Date().getFullYear();
+---
+
+<footer
+  class:list={["app-layout", { "mt-auto": !noMarginTop }, className]}
+  {...attrs}
+>
+  <div
+    class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"
+  >
+    <Socials />
+    <div class="my-2 flex flex-col items-center gap-2 sm:items-start">
+      <nav
+        aria-label="Footer"
+        class="text-muted-foreground flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm"
+      >
+        <a href="/articles/" class="hover:text-accent">Reading list</a>
+        <a href="/tags/" class="hover:text-accent">Tags</a>
+        <a href="/archives/" class="hover:text-accent">Archives</a>
+        <a href="/feed.xml" class="hover:text-accent">RSS</a>
+      </nav>
+      <span class="text-sm whitespace-nowrap">
+        {
+          `${t.footer.copyright} © ${currentYear} ${config.site.author}. ${t.footer.allRightsReserved}`
+        }
+      </span>
+    </div>
+  </div>
+</footer>

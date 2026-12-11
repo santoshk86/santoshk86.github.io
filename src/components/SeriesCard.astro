@@ -1,0 +1,30 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import type { Series } from "@/data/series";
+
+type Props = {
+  series: Series;
+  count: number;
+};
+
+const { series, count } = Astro.props;
+const href = getRelativeLocaleUrl(
+  Astro.currentLocale ?? "en",
+  `series/${series.id}`
+);
+---
+
+<a
+  href={href}
+  class="card-surface group hover:border-accent block h-full p-5 transition-colors"
+>
+  <p class="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+    {`${series.level} · ${count} ${count === 1 ? "article" : "articles"}`}
+  </p>
+  <h3 class="group-hover:text-accent mt-2 text-lg font-semibold">
+    {series.title}
+  </h3>
+  <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
+    {series.description}
+  </p>
+</a>

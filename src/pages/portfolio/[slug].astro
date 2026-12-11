@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+export async function getStaticPaths() {
+  const items = await getCollection("portfolio");
+  return items.map(item => ({ params: { slug: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+---
+
+<Layout
+  title={`${item.data.headline} | ${config.site.title}`}
+  description={item.data.description}
+>
+  <Header />
+  <Breadcrumb currentLabel={item.data.title} />
+  <Main pageTitle={item.data.headline} pageDesc={item.data.title}>
+    <div class="app-prose max-w-app">
+      <Content />
+    </div>
+    <a
+      href={item.data.externalUrl}
+      class="btn btn-primary mt-8"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {item.data.externalLabel} &rarr;
+    </a>
+  </Main>
+  <Footer />
+</Layout>

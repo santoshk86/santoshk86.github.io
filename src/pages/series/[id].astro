@@ -1,0 +1,60 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import Datetime from "@/components/Datetime.astro";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import { SERIES, getSeriesPosts } from "@/data/series";
+import config from "@/config";
+
+export async function getStaticPaths() {
+  const posts = getSortedPosts(await getCollection("posts"));
+  return SERIES.map(series => ({
+    params: { id: series.id },
+    props: { series, posts: getSeriesPosts(posts, series.id) },
+  })).filter(({ props }) => props.posts.length > 0);
+}
+
+const { series, posts } = Astro.props;
+---
+
+<Layout
+  title={`${series.title} | ${config.site.title}`}
+  description={series.description}
+>
+  <Header />
+  <Breadcrumb currentLabel={series.title} />
+  <Main pageTitle={series.title} pageDesc={series.description}>
+    <p class="text-muted-foreground -mt-3 mb-6 text-sm">
+      {series.level} · {posts.length} articles, in reading order
+    </p>
+    <ol class="border-border border-s-2 ps-6">
+      {
+        posts.map((post, index) => (
+          <li class="relative my-6">
+            <span class="bg-accent text-accent-foreground absolute -start-[2.35rem] top-0.5 flex size-6 items-center justify-center rounded-full text-xs font-bold">
+              {index + 1}
+            </span>
+            <a
+              href={getPostUrl(post.id, post.filePath)}
+              class="text-accent text-lg font-medium underline-offset-4 hover:underline"
+            >
+              {post.data.title}
+            </a>
+            <Datetime
+              pubDatetime={post.data.pubDatetime}
+              modDatetime={post.data.modDatetime}
+              timezone={post.data.timezone}
+            />
+            <p class="mt-1">{post.data.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Main>
+  <Footer />
+</Layout>
