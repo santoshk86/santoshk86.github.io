@@ -44,6 +44,13 @@ export const SERIES: Series[] = [
     description:
       "Containers, Kubernetes, infrastructure as code, secretless identity, Service Bus, zero-downtime migrations, YARP, progressive delivery, cost, and multi-region recovery.",
   },
+  {
+    id: "ai-agents-production-dotnet",
+    title: "Production AI Agents on .NET",
+    level: "Advanced",
+    description:
+      "Multi-agent orchestration, agent memory, prompt-injection defense, least-privilege authorization, and cost and latency engineering.",
+  },
 ];
 
 export function getSeries(id: string | undefined): Series | undefined {
