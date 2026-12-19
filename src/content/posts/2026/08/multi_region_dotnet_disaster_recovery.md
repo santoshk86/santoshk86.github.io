@@ -138,3 +138,5 @@ Multi-region architecture is a promise about recovery time and data loss. It hol
 ------------------------------------------------------------------------
 
 **Series Complete:** These ten articles move production .NET services onto a cloud-native platform: hardened containers, Kubernetes operations, infrastructure as code, secretless identity, reliable messaging, zero-downtime data changes, an API gateway, progressive delivery, cost awareness, and multi-region recovery.
+
+**Next Article:** Multi-Agent Orchestration in .NET: Sequential, Concurrent, Handoff, and Supervisor Patterns
