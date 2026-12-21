@@ -51,6 +51,13 @@ export const SERIES: Series[] = [
     description:
       "Multi-agent orchestration, agent memory, prompt-injection defense, least-privilege authorization, and cost and latency engineering.",
   },
+  {
+    id: "high-performance-dotnet",
+    title: "High-Performance .NET",
+    level: "Advanced",
+    description:
+      "Async and the thread pool, channels and backpressure, low-allocation C#, production diagnostics, and performance testing.",
+  },
 ];
 
 export function getSeries(id: string | undefined): Series | undefined {

@@ -144,3 +144,5 @@ Cost and latency are product qualities, not afterthoughts. With per-outcome meas
 ------------------------------------------------------------------------
 
 **Series Complete:** These five articles take .NET AI agents further into production: bounded multi-agent orchestration, deliberate memory, prompt-injection defense, least-privilege authorization, and cost and latency engineering.
+
+**Next Article:** Async in Depth for .NET: Thread Pool Starvation, Cancellation, ValueTask, and Bounded Concurrency
