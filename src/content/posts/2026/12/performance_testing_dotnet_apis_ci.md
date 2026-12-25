@@ -179,4 +179,4 @@ Performance stays good when it is checked as routinely as correctness. A clear b
 
 ------------------------------------------------------------------------
 
-**Series Complete:** These five articles cover high-performance .NET from the thread pool to the release gate: async that scales, bounded pipelines, low-allocation code, evidence-based production diagnostics, and performance tests that can fail.
+**Next Article:** Lock Contention in .NET: Short Critical Sections, Atomics, Immutable Snapshots, and Striped Locks
