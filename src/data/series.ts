@@ -56,7 +56,7 @@ export const SERIES: Series[] = [
     title: "High-Performance .NET",
     level: "Advanced",
     description:
-      "Async and the thread pool, channels and backpressure, low-allocation C#, production diagnostics, performance testing, and lock contention.",
+      "Async and the thread pool, channels and backpressure, low-allocation C#, production diagnostics, performance testing, lock contention, and outbound HTTP.",
   },
 ];
 

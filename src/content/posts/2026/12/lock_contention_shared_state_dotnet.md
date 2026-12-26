@@ -262,4 +262,4 @@ Start by asking whether the state needs to be shared at all. If it does, hold th
 
 ------------------------------------------------------------------------
 
-**Series Complete:** These six articles cover high-performance .NET from the thread pool to shared state: async that scales, bounded pipelines, low-allocation code, evidence-based production diagnostics, performance tests that can fail, and locks that nobody waits for.
+**Next Article:** Outbound HTTP Performance in .NET: Connection Pools, HTTP/2, Streaming, and Timeouts
