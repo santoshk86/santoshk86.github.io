@@ -228,4 +228,4 @@ Start by finding the stage that takes the time. Reuse connections, size the pool
 
 ------------------------------------------------------------------------
 
-**Series Complete:** These seven articles cover high-performance .NET from the thread pool to the network: async that scales, bounded pipelines, low-allocation code, evidence-based production diagnostics, performance tests that can fail, locks that nobody waits for, and outbound calls that do not queue.
+**Next Article:** Database Throughput in .NET: Connection Pools, Keyset Pagination, Short Transactions, and Bulk Writes
