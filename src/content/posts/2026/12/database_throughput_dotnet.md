@@ -278,4 +278,4 @@ Start with the hold time. Keep transactions short, read pages from where the las
 
 ------------------------------------------------------------------------
 
-**Series Complete:** These eight articles cover high-performance .NET from the thread pool to the database: async that scales, bounded pipelines, low-allocation code, evidence-based production diagnostics, performance tests that can fail, locks that nobody waits for, outbound calls that do not queue, and connections that are returned quickly.
+**Next Article:** Overload Protection in .NET: Concurrency Limits, Load Shedding, Deadlines, and Priorities
